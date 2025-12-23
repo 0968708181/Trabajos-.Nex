@@ -1,0 +1,275 @@
+﻿@page "/"
+@inject UserService UserService
+@inject NavigationManager Navigation
+
+<PageTitle>Dashboard - Gestión de Usuarios</PageTitle>
+
+<div class="container-fluid py-4">
+    <!-- Welcome Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">
+                <i class="bi bi-house-door-fill me-2"></i>Dashboard
+            </h1>
+            <p class="text-muted mt-1">Bienvenido al sistema de gestión de usuarios</p>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-primary" @onclick="NavigateToRegister">
+                <i class="bi bi-person-plus-fill me-1"></i>Registrar Usuario
+            </button>
+            <button class="btn btn-outline-info" @onclick="NavigateToUsers">
+                <i class="bi bi-people me-1"></i>Ver Usuarios
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Cards Row -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total de Usuarios
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@stats.TotalUsers</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-people-fill fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Nuevos Hoy
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@stats.NewToday</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-calendar-plus fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Esta Semana
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@stats.NewThisWeek</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-calendar-week fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Este Mes
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">@stats.NewThisMonth</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-calendar-month fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-lightning-fill me-1"></i>Acciones Rápidas
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <button class="btn btn-outline-primary w-100 p-3 h-100 d-flex align-items-center" @onclick="NavigateToRegister">
+                                <div class="me-3">
+                                    <i class="bi bi-person-plus-fill fs-2"></i>
+                                </div>
+                                <div class="text-start">
+                                    <div class="fw-bold">Registrar Usuario</div>
+                                    <small class="text-muted">Añadir nuevo usuario al sistema</small>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-outline-info w-100 p-3 h-100 d-flex align-items-center" @onclick="NavigateToUsers">
+                                <div class="me-3">
+                                    <i class="bi bi-people-fill fs-2"></i>
+                                </div>
+                                <div class="text-start">
+                                    <div class="fw-bold">Gestionar Usuarios</div>
+                                    <small class="text-muted">Ver, editar y eliminar usuarios</small>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-info-circle-fill me-1"></i>Información del Sistema
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-clock-history text-primary me-3 fs-4"></i>
+                        <div>
+                            <div class="fw-bold">Última actualización</div>
+                            <small class="text-muted">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-shield-check text-success me-3 fs-4"></i>
+                        <div>
+                            <div class="fw-bold">Estado del Sistema</div>
+                            <small class="text-success">Operativo</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-database text-info me-3 fs-4"></i>
+                        <div>
+                            <div class="fw-bold">Almacenamiento</div>
+                            <small class="text-muted">En memoria</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Users -->
+    @if (recentUsers.Count > 0)
+    {
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-clock me-1"></i>Usuarios Recientes
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Email</th>
+                                <th>Fecha de Registro</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in recentUsers)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-circle bg-primary text-white me-2">
+                                                @user.Name.Substring(0, 1).ToUpper()
+                                            </div>
+                                            <strong>@user.Name</strong>
+                                        </div>
+                                    </td>
+                                    <td>@user.Email</td>
+                                    <td>
+                                        <span class="badge bg-light text-dark">
+                                            @user.RegistrationDate.ToString("dd/MM/yyyy HH:mm")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1" @onclick="() => EditUser(user.Id)">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info" @onclick="NavigateToUsers">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private UserStats stats = new();
+    private List<User> recentUsers = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDashboardData();
+    }
+
+    private async Task LoadDashboardData()
+    {
+        var users = await UserService.GetUsersAsync();
+
+        stats = new UserStats
+        {
+            TotalUsers = users.Count,
+            NewToday = users.Count(u => u.RegistrationDate.Date == DateTime.Today),
+            NewThisWeek = users.Count(u => u.RegistrationDate >= DateTime.Now.AddDays(-7)),
+            NewThisMonth = users.Count(u => u.RegistrationDate >= DateTime.Now.AddDays(-30))
+        };
+
+        recentUsers = users.OrderByDescending(u => u.RegistrationDate).Take(5).ToList();
+    }
+
+    private void NavigateToRegister()
+    {
+        Navigation.NavigateTo("/register");
+    }
+
+    private void NavigateToUsers()
+    {
+        Navigation.NavigateTo("/users");
+    }
+
+    private void EditUser(int userId)
+    {
+        Navigation.NavigateTo($"/register/{userId}");
+    }
+
+    public class UserStats
+    {
+        public int TotalUsers { get; set; }
+        public int NewToday { get; set; }
+        public int NewThisWeek { get; set; }
+        public int NewThisMonth { get; set; }
+    }
+}
